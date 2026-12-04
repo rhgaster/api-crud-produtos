@@ -1,0 +1,17 @@
+
+using System.ComponentModel.DataAnnotations;
+
+namespace TesteApi;
+
+public class Usuario
+{
+    public int Id { get; private set; }
+
+    [Required(ErrorMessage = "O nome de usuario não pode ser nulo!")]
+    public string Nome { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "A senha do usuario não pode ser nula!")]
+    public string Senha { get; set; } = string.Empty;
+    
+    public Produto Produto { get; set; }
+}

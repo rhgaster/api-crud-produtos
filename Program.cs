@@ -4,8 +4,9 @@ using TesteApi;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddValidation();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite("Data Source=produtos.db"));
+    options.UseSqlite(connectionString));
 
 var app = builder.Build();
 
