@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace TesteApi.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261204183333_AdicionaTabelaUsuarios")]
-partial class _20261204183333_AdicionaTabelaUsuarios
+[Migration("20261204193941_AdicionaColunaEmail")]
+partial class _20261204193941_AdicionaColunaEmail
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -35,7 +35,12 @@ partial class _20261204183333_AdicionaTabelaUsuarios
                 b.Property<decimal>("Preco")
                     .HasColumnType("TEXT");
 
+                b.Property<int?>("UsuarioId")
+                    .HasColumnType("INTEGER");
+
                 b.HasKey("Id");
+
+                b.HasIndex("UsuarioId");
 
                 b.ToTable("Produtos");
             });
@@ -46,12 +51,13 @@ partial class _20261204183333_AdicionaTabelaUsuarios
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("Nome")
+                b.Property<string>("Email")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<int>("ProdutoId")
-                    .HasColumnType("INTEGER");
+                b.Property<string>("Nome")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Senha")
                     .IsRequired()
@@ -59,19 +65,18 @@ partial class _20261204183333_AdicionaTabelaUsuarios
 
                 b.HasKey("Id");
 
-                b.HasIndex("ProdutoId");
-
                 b.ToTable("Usuarios");
+            });
+
+        modelBuilder.Entity("TesteApi.Produto", b =>
+            {
+                b.HasOne("TesteApi.Usuario", null)
+                    .WithMany("Produto")
+                    .HasForeignKey("UsuarioId");
             });
 
         modelBuilder.Entity("TesteApi.Usuario", b =>
             {
-                b.HasOne("TesteApi.Produto", "Produto")
-                    .WithMany()
-                    .HasForeignKey("ProdutoId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
                 b.Navigation("Produto");
             });
 #pragma warning restore 612, 618

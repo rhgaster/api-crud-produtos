@@ -1,3 +1,4 @@
+using BCrypt.Net;
 using Microsoft.EntityFrameworkCore;
 using TesteApi;
 
@@ -25,15 +26,22 @@ app.MapGet("/produtos/{id}", async (int id, AppDbContext db) =>
     return (produto is not null) ? Results.Ok(produto) : Results.NotFound("Produto não existe!");
 });
 
-app.MapPost("/produtos", async (Produto novoProduto, AppDbContext db) =>
+app.MapPost("/produtos", async (ProdutoRequestDto novoProduto, AppDbContext db) =>
 {
-    db.Produtos.Add(novoProduto);
+    var produto = new Produto
+    {
+        Nome = novoProduto.Nome,
+        Preco = novoProduto.Preco,
+        Categoria = novoProduto.Categoria
+    };
+
+    db.Produtos.Add(produto);
     await db.SaveChangesAsync();
 
-    return Results.Created($"/produtos/{novoProduto.Id}", novoProduto);
+    return Results.Created($"/produtos/{produto.Id}", novoProduto);
 });
 
-app.MapPut("/produtos/{id}", async (int id, Produto produtoModificado, AppDbContext db) =>
+app.MapPut("/produtos/{id}", async (int id, ProdutoRequestDto produtoModificado, AppDbContext db) =>
 {
     var produto = await db.Produtos.FirstOrDefaultAsync(p => p.Id == id);
     if (produto is null) return Results.NotFound("Produto não existe!");
@@ -58,6 +66,36 @@ app.MapDelete("/produtos/{id}", async (int id, AppDbContext db) =>
     await db.SaveChangesAsync();
 
     return Results.Ok("Produto deletado com sucesso!");
+});
+
+app.MapPost("/usuarios", async (UsuarioRequestDto novoUsuario, AppDbContext db) =>
+{
+    if (db.Usuarios.Any(u => u.Email == novoUsuario.Email)) return Results.Conflict("Esse email já está cadastrado!");
+
+    string senhaHash = BCrypt.Net.BCrypt.HashPassword(novoUsuario.Senha);
+
+    var usuario = new Usuario
+    {
+        Nome = novoUsuario.Nome,
+        Email = novoUsuario.Email,
+        Senha = senhaHash
+    };
+
+    db.Usuarios.Add(usuario);
+    await db.SaveChangesAsync();
+
+    return Results.Created($"/usuarios/{usuario.Id}", new { usuario.Id, usuario.Nome, usuario.Email });
+});
+
+app.MapPost("/login", async (UsuarioLoginDto loginUsuario, AppDbContext db) =>
+{
+    var usuario = await db.Usuarios.FirstOrDefaultAsync(u => u.Email == loginUsuario.Email);
+    if (usuario is null) return Results.Unauthorized();
+
+    bool senhaCorreta = BCrypt.Net.BCrypt.Verify(loginUsuario.Senha, usuario.Senha);
+    if (!senhaCorreta) return Results.Unauthorized();
+
+    return Results.Ok();
 });
 
 app.Run();

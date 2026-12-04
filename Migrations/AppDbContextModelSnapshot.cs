@@ -13,7 +13,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204183333_AdicionaTabelaUsuarios";
+    public override string LastMigrationId => "20261204193941_AdicionaColunaEmail";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -37,7 +37,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<decimal>("Preco")
                     .HasColumnType("TEXT");
 
+                b.Property<int?>("UsuarioId")
+                    .HasColumnType("INTEGER");
+
                 b.HasKey("Id");
+
+                b.HasIndex("UsuarioId");
 
                 b.ToTable("Produtos");
             });
@@ -48,12 +53,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("Nome")
+                b.Property<string>("Email")
                     .IsRequired()
                     .HasColumnType("TEXT");
 
-                b.Property<int>("ProdutoId")
-                    .HasColumnType("INTEGER");
+                b.Property<string>("Nome")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Senha")
                     .IsRequired()
@@ -61,19 +67,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("ProdutoId");
-
                 b.ToTable("Usuarios");
+            });
+
+        modelBuilder.Entity("TesteApi.Produto", b =>
+            {
+                b.HasOne("TesteApi.Usuario", null)
+                    .WithMany("Produto")
+                    .HasForeignKey("UsuarioId");
             });
 
         modelBuilder.Entity("TesteApi.Usuario", b =>
             {
-                b.HasOne("TesteApi.Produto", "Produto")
-                    .WithMany()
-                    .HasForeignKey("ProdutoId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
                 b.Navigation("Produto");
             });
 #pragma warning restore 612, 618
