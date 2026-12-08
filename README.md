@@ -1,23 +1,20 @@
 # API CRUD de Produtos
 
-API RESTful desenvolvida em **C#** usando o **ASP.NET Core Minimal API's** para gerenciamento completo de produtos, utilizando Entity Framework Core e o banco de dados SQLite.
+API RESTful desenvolvida em **C#** usando **ASP.NET Core Minimal APIs**, **Entity Framework Core** e **SQLite**, com autenticação **JWT**, hash de senhas com **BCrypt** e documentação interativa usando o **Scalar**.
 
 ## Stack Utilizada
 * **C# / .NET**
 * **ASP.NET Core Minimal API's**
 * **Entity Framework Core** (ORM)
 * **SQLite** (Banco de Dados)
+* **BCrypt.Net-Next** (Hash de senhas)
+* **JWT Bearer** (Autenticação e autorização)
+* **Scalar** (Documentação interativa da API)
 
-## Rotas Disponíveis (Endpoints)
+## Documentação interativa da API (Scalar)
+Com a aplicação rodando em ambiente de desenvolvimento, acesse a interface do **Scalar** no navegador para explorar e testar os endpoints:
 
-| Métodos | Rotas | Descrições |
-| :--- | :--- | :--- | 
-| GET | / | Mensagem de boas vindas da API! |
-| GET | /produtos | Busca todos os produtos cadastrados |
-| GET | /produtos/{id} | Busca um produto específico por ID |
-| POST | /produtos | Cria um novo produto |
-| PUT | /produtos/{id} | Atualiza os dados de um produto existente pelo ID |
-| DELETE | /produtos/{id} | Deleta um produto pelo ID |
+* `http://localhost:<porta>/scalar/v1` (confira a porta exibida no terminal ao rodar `dotnet run`)
 
 ## Pré-requisito
 Antes de continuar, você precisa ter instalado em sua máquina:
@@ -48,3 +45,5 @@ Antes de continuar, você precisa ter instalado em sua máquina:
    ```
    dotnet run
    ```
+
+*Nota: A chave JWT configurada no appsettings.json deste repositório é apenas de exemplo para desenvolvimento local. Não utilize essa mesma chave em produção!*
