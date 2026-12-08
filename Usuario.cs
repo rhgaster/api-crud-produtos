@@ -1,6 +1,5 @@
 
 using System.ComponentModel.DataAnnotations;
-using Microsoft.EntityFrameworkCore;
 
 namespace TesteApi;
 
@@ -17,7 +16,7 @@ public class Usuario
     [Required(ErrorMessage = "A senha do usuario não pode ser nula!")]
     public string Senha { get; set; } = string.Empty;
 
-    public ICollection<Produto> Produto { get; set; }
+    public ICollection<Produto>? Produtos { get; set; }
 }
 
 public record UsuarioRequestDto(string Nome, string Email, string Senha);

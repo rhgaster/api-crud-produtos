@@ -16,6 +16,10 @@ public class Produto
 
     [Required(ErrorMessage = "O nome da categoria não pode ser nula!")]
     public string Categoria { get; set; } = string.Empty;
+
+    public int UsuarioId { get; set; }
+    public Usuario? Usuario { get; set; }
 }
 
 public record ProdutoRequestDto(string Nome, decimal Preco, string Categoria);
+public record ProdutoResponseDto(int Id, string Nome, decimal Preco, string Categoria, string Vendedor);

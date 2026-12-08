@@ -13,7 +13,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204193941_AdicionaColunaEmail";
+    public override string LastMigrationId => "20261208211327_AdicionaPropriedadeNavegaçãoUsuario";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -37,7 +37,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<decimal>("Preco")
                     .HasColumnType("TEXT");
 
-                b.Property<int?>("UsuarioId")
+                b.Property<int>("UsuarioId")
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
@@ -72,14 +72,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("TesteApi.Produto", b =>
             {
-                b.HasOne("TesteApi.Usuario", null)
-                    .WithMany("Produto")
-                    .HasForeignKey("UsuarioId");
+                b.HasOne("TesteApi.Usuario", "Usuario")
+                    .WithMany("Produtos")
+                    .HasForeignKey("UsuarioId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Usuario");
             });
 
         modelBuilder.Entity("TesteApi.Usuario", b =>
             {
-                b.Navigation("Produto");
+                b.Navigation("Produtos");
             });
 #pragma warning restore 612, 618
     }
